@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Cliente {
     private final String dni;
@@ -11,6 +12,8 @@ public class Cliente {
     private LocalDate fechaBaja;
     private Pelicula [] peliculasAlquiladas;
     private int nPeliculasAlquiladas;
+
+    private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public Cliente(String dni, String nombre, String direccion, LocalDate fechaNacimiento) {
         this.dni = dni;
@@ -98,7 +101,7 @@ public class Cliente {
         sb.append("Nombre: ").append(this.nombre).append("\n");
         sb.append("Numero de socio: ").append(this.numSocio).append("\n");
         sb.append("Dirección: ").append(this.direccion).append("\n");
-        sb.append("Fecha Nacimiento: ").append(this.fechaNacimiento).append("\n");
+        sb.append("Fecha Nacimiento: ").append(this.fechaNacimiento.format(this.dtf)).append("\n");
         sb.append("Fecha Baja: ").append(this.fechaBaja).append("\n");
         return sb.toString();
     }

@@ -137,7 +137,7 @@ public class VideoDaw {
     //DAR DE BAJA CLIENTE
     public boolean darCliente(Cliente cliente) {
         boolean resultado = false;
-        //comprobamos que el libro que nos dan no este vacío
+        //comprobamos que el CLIENTE que nos dan no este vacío
         if (cliente != null) {
             for (int i = 0; i < clientesRegistrados.length; i++) {
                 if (cliente == clientesRegistrados[i]) {
@@ -150,11 +150,10 @@ public class VideoDaw {
     }
 
     //REGISTRAR CLIENTE
-    public boolean registrarPelicula(Cliente cliente){
+    public boolean registrarCliente(Cliente cliente){
         boolean resultado = false;
         //Comprobación si es distinto de null para evitar excepción NullPointer, en caso contrario devuelve false
         if (cliente != null) {
-            //Lo mismo que lo de arriba pero en menos líneas
             if (this.nClientesRegistrados >= this.clientesRegistrados.length){
                 this.ampliarDimensionClientes(); //Hacer metodo
             }
