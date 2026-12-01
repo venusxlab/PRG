@@ -48,10 +48,43 @@ public class Cliente {
     }
 
     public Pelicula[] getPeliculasAlquiladas() {
-        //for para recorrer el array?
         return this.peliculasAlquiladas;
     }
 
+    public String mostrarPeliculasAlquiladas() {
+        String historialPeliculas = "";
+        for (int i = 0; i < this.peliculasAlquiladas.length; i++) {
+            if (this.peliculasAlquiladas[i] != null){
+                historialPeliculas = historialPeliculas + this.peliculasAlquiladas[i].toString();
+            }
+        }
+        return historialPeliculas;
+    }
+
+    public boolean AlquilarPelicula(Pelicula pelicula, Cliente cliente) {
+        boolean resultado = false;
+        if (pelicula != null && cliente != null){
+            if (pelicula.getFechaBaja() == null && cliente.getFechaBaja() == null){
+                if (this.nPeliculasAlquiladas >= this.peliculasAlquiladas.length){
+                    cliente.amplDimenPeliculasAlquiladas();
+                }
+                this.peliculasAlquiladas[this.nPeliculasAlquiladas] = pelicula;
+                this.nPeliculasAlquiladas++;
+                resultado = true;
+            }
+        }
+        return resultado;
+    }
+
+    private void amplDimenPeliculasAlquiladas(){
+        //Se va sumando de 100 en 100. Dimension del array actual (100), los llena y le suma la dimension inicial (100).
+        Pelicula [] peliculasAlquiladasAux = new Pelicula[this.peliculasAlquiladas.length + 100];
+        for (int i = 0; i < this.peliculasAlquiladas.length; i++){
+            peliculasAlquiladasAux[i] = this.peliculasAlquiladas[i];
+        }
+        //Hacemos que Movimientos apunte a MovimientosAux para que se borre solo y lo sobreescriba y se queda apuntando solo a ese.
+        this.peliculasAlquiladas = peliculasAlquiladasAux;
+    }
 
 
     public void setFechaBaja(LocalDate fechaBaja) {

@@ -111,18 +111,28 @@ public class VideoDaw {
     //ALQUILAR PELICULA
     public boolean alquilarPelicula(Pelicula pelicula, Cliente cliente){
         boolean resultado = false;
-        if (pelicula != null && cliente != null){
-            if (pelicula.getAlquilada() == false){
-                pelicula.setFechaAlquiler(LocalDateTime.now());
-                pelicula.setAlquilada(true);
-                //HACER SET DE PELICULAS ALQUILADAS EN CLIENTE PARA PODER METER ESA PELICULA EN ESE ARRAY
-            }
+        if (cliente.AlquilarPelicula(pelicula, cliente) == true) {
+            pelicula.setFechaAlquiler(LocalDateTime.now());
+            pelicula.setAlquilada(true);
+            resultado = true;
         }
-
         return resultado;
     }
 
     //DEVOLVER PELICULA
+     public boolean devolverPelicula(Pelicula pelicula, Cliente cliente){
+        boolean resultado = false;
+        if (pelicula.getAlquilada() == true){
+            for (int i = 0; i < cliente.getPeliculasAlquiladas().length; i++) {
+                if (cliente.getPeliculasAlquiladas()[i] == pelicula) {
+                    resultado = true;
+                    pelicula.setFechaAlquiler(null);
+                    pelicula.setAlquilada(false);
+                }
+            }
+        }
+        return resultado;
+     }
 
     //DAR DE BAJA CLIENTE
     public boolean darCliente(Cliente cliente) {
@@ -142,18 +152,38 @@ public class VideoDaw {
     //REGISTRAR CLIENTE
     public boolean registrarPelicula(Cliente cliente){
         boolean resultado = false;
-
         //Comprobación si es distinto de null para evitar excepción NullPointer, en caso contrario devuelve false
         if (cliente != null) {
             //Lo mismo que lo de arriba pero en menos líneas
             if (this.nClientesRegistrados >= this.clientesRegistrados.length){
                 this.ampliarDimensionClientes(); //Hacer metodo
             }
-            this.clientesRegistrados[this.nClientesRegistrados] = cliente;
-            this.nClientesRegistrados++;
-            resultado = true;
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i] != cliente) {
+                        this.clientesRegistrados[this.nClientesRegistrados] = cliente;
+                        this.nClientesRegistrados++;
+                        resultado = true;
+                    }
+                }
+            }
         }
+        return resultado;
+    }
 
+    //DAR BAJA CLIENTE
+    public boolean darBajaCliente(Cliente cliente){
+        boolean resultado = false;
+        if (cliente != null) {
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i] == cliente) {
+                        cliente.setFechaBaja(LocalDate.now());
+                        resultado = true;
+                    }
+                }
+            }
+        }
         return resultado;
     }
 
