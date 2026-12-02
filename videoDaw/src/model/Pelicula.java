@@ -5,7 +5,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Pelicula {
-    private int codPelicula = 0;
+    private int contador = 0;
+    private final int codPelicula;
     private final String titulo;
     private final Tipo genero;
     private LocalDate fechaRegistro;
@@ -22,7 +23,7 @@ public class Pelicula {
         this.fechaRegistro = LocalDate.now();
         this.fechaBaja = null;
         this.fechaAlquiler = null;
-        this.codPelicula++;
+        this.codPelicula = this.contador++;
         this.isAlquilada = false;
     }
 

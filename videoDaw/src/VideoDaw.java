@@ -61,11 +61,27 @@ public class VideoDaw {
     public boolean darBajaPelicula(Pelicula pelicula) {
         boolean resultado = false;
         //comprobamos que el libro que nos dan no este vacío
-        if (pelicula != null) {
+        if (pelicula != null && pelicula.getFechaBaja() == null && !pelicula.getAlquilada()) {
             for (int i = 0; i < peliculasRegistradas.length; i++) {
                 if (pelicula == peliculasRegistradas[i]) {
                     pelicula.setFechaBaja(LocalDate.now());
                     resultado = true;
+                }
+            }
+        }
+        return resultado;
+    }
+
+    //DAR BAJA CLIENTE
+    public boolean darBajaCliente(Cliente cliente){
+        boolean resultado = false;
+        if (cliente != null && cliente.getFechaBaja() == null) {
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i] == cliente) {
+                        cliente.setFechaBaja(LocalDate.now());
+                        resultado = true;
+                    }
                 }
             }
         }
@@ -111,7 +127,7 @@ public class VideoDaw {
     //ALQUILAR PELICULA
     public boolean alquilarPelicula(Pelicula pelicula, Cliente cliente){
         boolean resultado = false;
-        if (cliente.AlquilarPelicula(pelicula, cliente) == true) {
+        if (cliente.AlquilarPelicula(pelicula, cliente)) {
             pelicula.setFechaAlquiler(LocalDateTime.now());
             pelicula.setAlquilada(true);
             resultado = true;
@@ -134,57 +150,21 @@ public class VideoDaw {
         return resultado;
      }
 
-    //DAR DE BAJA CLIENTE
-    public boolean darCliente(Cliente cliente) {
-        boolean resultado = false;
-        //comprobamos que el CLIENTE que nos dan no este vacío
-        if (cliente != null) {
-            for (int i = 0; i < clientesRegistrados.length; i++) {
-                if (cliente == clientesRegistrados[i]) {
-                    cliente.setFechaBaja(LocalDate.now());
-                    resultado = true;
-                }
-            }
-        }
-        return resultado;
-    }
 
     //REGISTRAR CLIENTE
-    public boolean registrarCliente(Cliente cliente){
+    public boolean registrarCliente(Cliente cliente) {
         boolean resultado = false;
-        //Comprobación si es distinto de null para evitar excepción NullPointer, en caso contrario devuelve false
-        if (cliente != null) {
-            if (this.nClientesRegistrados >= this.clientesRegistrados.length){
-                this.ampliarDimensionClientes(); //Hacer metodo
+        if (cliente != null && this.buscarCliente(cliente.getDni()) == null) {
+            if (this.nClientesRegistrados >= this.clientesRegistrados.length) {
+                this.ampliarDimensionClientes();
             }
-            for (int i = 0; i < clientesRegistrados.length; i++) {
-                if (clientesRegistrados[i] != null) {
-                    if (clientesRegistrados[i] != cliente) {
-                        this.clientesRegistrados[this.nClientesRegistrados] = cliente;
-                        this.nClientesRegistrados++;
-                        resultado = true;
-                    }
-                }
-            }
+            this.clientesRegistrados[this.nClientesRegistrados] = cliente;
+            this.nClientesRegistrados++;
+            resultado = true;
         }
         return resultado;
     }
 
-    //DAR BAJA CLIENTE
-    public boolean darBajaCliente(Cliente cliente){
-        boolean resultado = false;
-        if (cliente != null) {
-            for (int i = 0; i < clientesRegistrados.length; i++) {
-                if (clientesRegistrados[i] != null) {
-                    if (clientesRegistrados[i] == cliente) {
-                        cliente.setFechaBaja(LocalDate.now());
-                        resultado = true;
-                    }
-                }
-            }
-        }
-        return resultado;
-    }
 
     //AMPLIAR DIMENSION ARRAY PELICULAS
     private void ampliarDimensionPelicula(){
@@ -207,6 +187,29 @@ public class VideoDaw {
         //Hacemos que Movimientos apunte a MovimientosAux para que se borre solo y lo sobreescriba y se queda apuntando solo a ese.
         this.clientesRegistrados = clientesAux;
     }
+
+    //BUSCAR CLIENTE EN CLIENTES REGISTRADOS POR DNI
+    public Cliente buscarCliente(String dni) {
+        for (int i = 0; i < this.nClientesRegistrados; i++) {
+            Cliente c = this.clientesRegistrados[i];
+            if (c.getFechaBaja() == null && c.getDni().equalsIgnoreCase(dni)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    //BUSCAR PELICULA EN ARRAY DE PELICULAS REGISTRADAS
+    public Pelicula buscarPelicula(String titulo) {
+        for (int i = 0; i < this.nPeliculasRegistradas; i++) {
+            Pelicula p = this.peliculasRegistradas[i];
+            if (p.getFechaBaja() == null && p.getTitulo().equalsIgnoreCase(titulo)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
 
 
     @Override

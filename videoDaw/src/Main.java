@@ -59,6 +59,10 @@ void main() {
             case "4" -> {
                 //ALQUILAR PELICULA
                 //PRIMERO PEDIR DATOS DE LA PELICULA QUE SE QUIERA ALQUILAR, Y DESPUES LOS DATOS DEL CLIENTE
+                IO.println("Porfavor indique el titulo pelicula que quiere alquilar: ");
+                String tituloAlquilar = scan.nextLine();
+
+
                 //HAY MUCHAS PELICULAS Y MUCHOS CLIENTES POR LO QUE SE DEBE DE INDICAR CUAL DE TODOS ES
                 //DESPUES LLAMAR A LA FUNCION ALQUILAR PELICULA DE LA CLASE VIDEODAW Y MOSTRAR MENSAJE EN CASO DE QUE SEA TRUE
             }

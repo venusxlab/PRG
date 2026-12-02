@@ -6,7 +6,8 @@ import java.time.format.DateTimeFormatter;
 public class Cliente {
     private final String dni;
     private final String nombre;
-    private int numSocio = 0;
+    private int contador = 0;
+    private final int numSocio;
     private String direccion;
     private final LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
@@ -20,7 +21,7 @@ public class Cliente {
         this.nombre = nombre;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
-        this.numSocio++;
+        this.numSocio = this.contador++;
         this.fechaBaja = null;
         this.nPeliculasAlquiladas = 0;
         this.peliculasAlquiladas = new Pelicula[100];
@@ -63,7 +64,7 @@ public class Cliente {
         }
         return historialPeliculas;
     }
-
+//ALQUILAR PELICULA
     public boolean AlquilarPelicula(Pelicula pelicula, Cliente cliente) {
         boolean resultado = false;
         if (pelicula != null && cliente != null){
@@ -73,6 +74,22 @@ public class Cliente {
                 }
                 this.peliculasAlquiladas[this.nPeliculasAlquiladas] = pelicula;
                 this.nPeliculasAlquiladas++;
+                resultado = true;
+            }
+        }
+        return resultado;
+    }
+
+    public boolean devolverPelicula(Pelicula pelicula) {
+        boolean resultado = false;
+        for (int i = 0; i < this.nPeliculasAlquiladas; i++) {
+            if (this.peliculasAlquiladas[i] == pelicula) {
+                // desplazamos a la izquierda para no dejar huecos
+                for (int j = i; j < this.nPeliculasAlquiladas - 1; j++) {
+                    this.peliculasAlquiladas[j] = this.peliculasAlquiladas[j + 1];
+                }
+                this.peliculasAlquiladas[this.nPeliculasAlquiladas - 1] = null;
+                this.nPeliculasAlquiladas--;
                 resultado = true;
             }
         }
