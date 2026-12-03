@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class MiUtils {
@@ -44,5 +45,33 @@ public class MiUtils {
             return sc.nextLine();
         }
         return "";
+    }
+
+    // pide una fecha y no sale hasta que sea una fecha que exista
+    public static LocalDate leerFechaPantalla(String mensaje){
+        Scanner sc = new Scanner(System.in);
+        LocalDate fecha = null;
+
+        IO.println(mensaje);
+        do{
+            IO.print("Día: ");
+            int dia = sc.nextInt();
+            IO.print("Mes: ");
+            int mes = sc.nextInt();
+            IO.print("Año: ");
+            int anio = sc.nextInt();
+
+            if(mes >= 1 && mes <= 12){
+                int diasDelMes = LocalDate.of(anio, mes, 1).lengthOfMonth();
+                if(dia >= 1 && dia <= diasDelMes){
+                    fecha = LocalDate.of(anio, mes, dia);
+                }
+            }
+            if(fecha == null){
+                IO.println("La fecha no existe, vuelva a intentarlo");
+            }
+        }while(fecha == null);
+
+        return fecha;
     }
 }
