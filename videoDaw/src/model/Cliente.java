@@ -7,7 +7,7 @@ public class Cliente {
     private final String dni;
     private final String nombre;
     private int contador = 0;
-    private final int numSocio;
+    private final String numSocio;
     private String direccion;
     private final LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
@@ -21,7 +21,7 @@ public class Cliente {
         this.nombre = nombre;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
-        this.numSocio = this.contador++;
+        this.numSocio = String.format("S-%04d", contador++);
         this.fechaBaja = null;
         this.nPeliculasAlquiladas = 0;
         this.peliculasAlquiladas = new Pelicula[100];
@@ -35,7 +35,7 @@ public class Cliente {
         return this.nombre;
     }
 
-    public int getNumSocio() {
+    public String getNumSocio() {
         return this.numSocio;
     }
 
@@ -80,6 +80,16 @@ public class Cliente {
         return resultado;
     }
 
+    //COMPROBAR MAYORIA DE EDAD (18 AÑOS)
+    public static boolean esMayorDeEdad(LocalDate fechaNacimiento) {
+        boolean resultado = false;
+        if (fechaNacimiento != null) {
+            LocalDate fechaMayoriaEdad = fechaNacimiento.plusYears(18);
+            resultado = !fechaMayoriaEdad.isAfter(LocalDate.now());
+        }
+        return resultado;
+    }
+
     public boolean devolverPelicula(Pelicula pelicula) {
         boolean resultado = false;
         for (int i = 0; i < this.nPeliculasAlquiladas; i++) {
@@ -111,6 +121,10 @@ public class Cliente {
         this.fechaBaja = fechaBaja;
     }
 
+    public String mostrarInfoCliente() {
+        return this.toString();
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -119,7 +133,8 @@ public class Cliente {
         sb.append("Numero de socio: ").append(this.numSocio).append("\n");
         sb.append("Dirección: ").append(this.direccion).append("\n");
         sb.append("Fecha Nacimiento: ").append(this.fechaNacimiento.format(this.dtf)).append("\n");
-        sb.append("Fecha Baja: ").append(this.fechaBaja).append("\n");
+        sb.append("Fecha Baja: ").append(this.fechaBaja.format(this.dtf)).append("\n");
+        sb.append("Fecha Baja: ").append(this.fechaBaja == null ? "-" : this.fechaBaja.format(dtf)).append("\n");
         return sb.toString();
     }
 }

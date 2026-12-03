@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 
 public class Pelicula {
     private int contador = 0;
-    private final int codPelicula;
+    private final String codPelicula;
     private final String titulo;
     private final Tipo genero;
     private LocalDate fechaRegistro;
@@ -23,11 +23,12 @@ public class Pelicula {
         this.fechaRegistro = LocalDate.now();
         this.fechaBaja = null;
         this.fechaAlquiler = null;
-        this.codPelicula = this.contador++;
+        //this.codPelicula = this.contador++;
+        this.codPelicula = String.format("P-%04d", contador++);
         this.isAlquilada = false;
     }
 
-    public int getCodPelicula() {
+    public String getCodPelicula() {
         return this.codPelicula;
     }
 
@@ -67,6 +68,7 @@ public class Pelicula {
         this.fechaAlquiler = fechaAlquiler;
     }
 
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -74,9 +76,15 @@ public class Pelicula {
         sb.append("Titulo: ").append(this.titulo).append("\n");
         sb.append("Genero: ").append(this.genero).append("\n");
         sb.append("Fecha Registro: ").append(this.fechaRegistro.format(formatter1)).append("\n");
-        sb.append("Fecha Baja: ").append(this.fechaBaja.format(formatter1)).append("\n");
-        sb.append("Fecha Alquiler: ").append(this.fechaAlquiler.format(formatter)).append("\n");
+        //sb.append("Fecha Baja: ").append(this.fechaBaja.format(formatter1)).append("\n");
+        sb.append("Fecha Baja: ").append(this.fechaBaja == null ? "-" : this.fechaBaja.format(formatter1)).append("\n");
+        //sb.append("Fecha Alquiler: ").append(this.fechaAlquiler.format(formatter)).append("\n");
+        sb.append("Fecha Alquiler: ").append(this.fechaAlquiler == null ? "-" : this.fechaAlquiler.format(formatter)).append("\n");
         sb.append("Esta alquilada: ").append(this.isAlquilada).append("\n");
         return sb.toString();
+    }
+
+    public String mostrarInfoPelicula() {
+        return this.toString();
     }
 }
