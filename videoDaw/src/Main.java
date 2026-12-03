@@ -2,35 +2,37 @@ import model.Cliente;
 import model.Pelicula;
 import model.Tipo;
 
-import java.time.LocalDate;
-
+import java.util.Scanner;
 void main() {
+    Scanner scan = new Scanner(System.in);
+    IO.println("Bienvenido a nuestro programa, porfavor, elija una opcion: ");
     final String dniPattern = "[0-9]{7,8}[A-Za-z]";
     final String cifPattern = "^[ABCDEFGHJKLMNPQRSUVW]\\d{7}[0-9A-J]$";
-    final String generoPattern = "(?i)ACCION|AVENTURA|COMEDIA|DRAMA|TERROR|SUSPENSE|ROMANCE|FANTASIA|MUSICAL|DOCUMENTAL|FICCION";
-    String opcion = "";
+    String opcion = "8";
     String[] opciones = {"1. Crear y Registrar Videoclub", "2. Registrar pelicula en videoclub", "3. Crear y Registrar Cliente en Videoclub", "4. Alquilar Pelicula",
             "5. Devolver Pelicula", "6. Dar de Baja Cliente", "7. Dar de Baja Pelicula", "8. Salir"};
     VideoDaw videoClub = new VideoDaw("", "");
-
-    IO.println("Bienvenido a nuestro programa.");
     do {
-        opcion = MiUtils.generarMenuOpciones(opciones);
         switch (opcion) {
             case "1" -> {
                 //CREAR Y REGISTRAR VIDEOCLUB
-                String cifVideoClub = MiUtils.comprobarPatronRepetidamente(cifPattern, "Por favor indique el CIF: ");
-                String direccion = MiUtils.leerTextoPantalla("Ahora introduzca la direccion del videoclub: ");
+                IO.println("Porfavor Indique el CIF: ");
+                scan = new Scanner(System.in);
+                String cifVideoClub = scan.nextLine();
+                MiUtils.comprobarPatronRepetidamente(cifPattern, cifVideoClub);
+                IO.println("Ahora introduzca la direccion del videoclub: ");
+                String direccion = scan.nextLine();
                 videoClub = new VideoDaw(cifVideoClub, direccion);
-                IO.println("Videoclub creado correctamente.");
+
             }
 
             case "2" -> {
-                //REGISTRAR PELICULA EN VIDEOCLUB
-                String tituloPelicula = MiUtils.leerTextoPantalla("Introduzca el titulo de la pelicula: ");
-                String generoPelicula = MiUtils.comprobarPatronRepetidamente(generoPattern,
-                        "Ahora introduzca el genero: (ACCION, AVENTURA, COMEDIA, DRAMA, TERROR, SUSPENSE, ROMANCE, FANTASIA, MUSICAL, DOCUMENTAL, FICCION)");
-                Tipo genero = Tipo.valueOf(generoPelicula.toUpperCase());
+                //REGISTRAR PELICULA EN VIDECLUB
+                IO.println("Introduzca el titulo de la pelicula: ");
+                String tituloPelicula = scan.nextLine();
+                IO.println("Ahora introduzca el genero: (ACCION, AVENTURA, COMEDIA, DRAMA, TERROR, SUSPENSE, ROMANCE, FANTASIA, MUSICAL, DOCUMENTAL, FICCION)");
+                String generoPelicula = scan.nextLine();
+                Tipo genero = Tipo.valueOf(generoPelicula);
                 Pelicula nuevaPelicula = new Pelicula(tituloPelicula, genero);
                 if (videoClub.registrarPelicula(nuevaPelicula)) {
                     IO.println("Se ha registrado la pelicula correctamente.");
@@ -39,94 +41,63 @@ void main() {
 
             case "3" -> {
                 //CREAR Y REGISTRAR CLIENTE EN VIDEOCLUB
-                String dniCliente = MiUtils.comprobarPatronRepetidamente(dniPattern, "Introduzca su DNI: ");
-                String nombreCliente = MiUtils.leerTextoPantalla("Introduzca su Nombre: ");
-                String direccionCliente = MiUtils.leerTextoPantalla("Introduzca su Direccion: ");
-                LocalDate fechaNacimientoCliente = MiUtils.leerFechaPantalla("Introduzca su Fecha de nacimiento: (dd/mm/aaaa)");
-                if (!Cliente.esMayorDeEdad(fechaNacimientoCliente)) {
-                    IO.println("El cliente debe ser mayor de edad para registrarse.");
-                } else {
-                    Cliente nuevoCliente = new Cliente(dniCliente, nombreCliente, direccionCliente, fechaNacimientoCliente);
-                    if (videoClub.registrarCliente(nuevoCliente)) {
-                        IO.println("Se ha creado y registrado correctamente.");
-                    } else {
-                        IO.println("Ya existe un cliente con ese DNI.");
-                    }
+                IO.println("Introduzca su DNI: ");
+                String dniCliente = scan.nextLine();
+                MiUtils.comprobarPatronRepetidamente(dniPattern, dniCliente);
+                IO.println("Introduzca su Nombre: ");
+                String nombreCliente = scan.nextLine();
+                IO.println("Introduzca su Direccion: ");
+                String direccionCliente = scan.nextLine();
+                IO.println("Introduzca su Fecha de nacimiento: (dd/mm/aaaa)");
+                LocalDate fechaNacimientoCliente = LocalDate.parse(scan.nextLine());
+                Cliente nuevoCliente = new Cliente(dniCliente, nombreCliente, direccionCliente, fechaNacimientoCliente);
+                if (videoClub.registrarCliente(nuevoCliente)) {
+                    IO.println("Se ha creado y registrado correctamente.");
                 }
             }
 
             case "4" -> {
                 //ALQUILAR PELICULA
-                String tituloAlquilar = MiUtils.leerTextoPantalla("Por favor indique el titulo de la pelicula que quiere alquilar: ");
-                Pelicula pelicula = videoClub.buscarPelicula(tituloAlquilar);
-                if (pelicula == null) {
-                    IO.println("No existe ninguna pelicula activa con ese titulo.");
-                } else {
-                    String dni = MiUtils.comprobarPatronRepetidamente(dniPattern, "Indique el DNI del cliente: ");
-                    Cliente cliente = videoClub.buscarCliente(dni);
-                    if (cliente == null) {
-                        IO.println("No existe ningun cliente activo con ese DNI.");
-                    } else if (videoClub.alquilarPelicula(pelicula, cliente)) {
-                        IO.println("La pelicula se ha alquilado correctamente.");
-                    } else {
-                        IO.println("No se ha podido alquilar (puede que ya este alquilada).");
-                    }
-                }
+                //PRIMERO PEDIR DATOS DE LA PELICULA QUE SE QUIERA ALQUILAR, Y DESPUES LOS DATOS DEL CLIENTE
+                IO.println("Porfavor indique el titulo pelicula que quiere alquilar: ");
+                String tituloAlquilar = scan.nextLine();
+
+
+                //HAY MUCHAS PELICULAS Y MUCHOS CLIENTES POR LO QUE SE DEBE DE INDICAR CUAL DE TODOS ES
+                //DESPUES LLAMAR A LA FUNCION ALQUILAR PELICULA DE LA CLASE VIDEODAW Y MOSTRAR MENSAJE EN CASO DE QUE SEA TRUE
             }
 
             case "5" -> {
                 //DEVOLVER PELICULA
-                String tituloDevolver = MiUtils.leerTextoPantalla("Indique el titulo de la pelicula que quiere devolver: ");
-                Pelicula pelicula = videoClub.buscarPelicula(tituloDevolver);
-                if (pelicula == null) {
-                    IO.println("No existe ninguna pelicula activa con ese titulo.");
-                } else {
-                    String dni = MiUtils.comprobarPatronRepetidamente(dniPattern, "Indique el DNI del cliente: ");
-                    Cliente cliente = videoClub.buscarCliente(dni);
-                    if (cliente == null) {
-                        IO.println("No existe ningun cliente activo con ese DNI.");
-                    } else {
-                        // Se comprueba ANTES de devolver, porque al devolver se borra la fecha de alquiler
-                        boolean excedido = videoClub.haExcedidoTiempoAlquiler(pelicula);
-                        if (videoClub.devolverPelicula(pelicula, cliente)) {
-                            IO.println("La pelicula se ha devuelto correctamente.");
-                            if (excedido) {
-                                IO.println("ADVERTENCIA: se ha superado el tiempo maximo de 48 horas.");
-                            }
-                        } else {
-                            IO.println("Este cliente no tiene alquilada esa pelicula.");
-                        }
-                    }
-                }
+                //PRIMERO PEDIR DATOS DE LA PELICULA QUE SE QUIERA DEVOLVER Y DESPUES LOS DATOS DEL CLIENTE.
+                //HAY MUCHAS PELICULAS Y MUCHOS CLIENTES POR LO QUE SE DEBE DE INDICAR CUAL DE TODOS ES
+                //DESPUES LLAMAR A LA FUNCION DEVOLVER PELICULA DE LA CLASE VIDEODAW Y MOSTRAR MENSAJE EN CAOS DE QUE SEA TRUE
+                //COMPROBAR QUE NO HAYAN PASADO LAS 48 HORAS DESDE QUE SE ALQUILÓ. EN CASO DE QUE SI, MENSAJE WARNING.
             }
 
             case "6" -> {
-                //DAR DE BAJA CLIENTE
-                String dni = MiUtils.comprobarPatronRepetidamente(dniPattern, "Indique el DNI del cliente a dar de baja: ");
-                Cliente cliente = videoClub.buscarCliente(dni);
-                if (cliente == null) {
-                    IO.println("No existe ningun cliente activo con ese DNI.");
-                } else if (videoClub.darBajaCliente(cliente)) {
-                    IO.println("El cliente se ha dado de baja correctamente.");
-                }
+                //DAR DE BAJA A UN CLIENTE
+                //PEDIR LOS DATOS DEL CLIENTE Y COMPROBAR QUE EXISTE SI NO LO HACE LA PROPIA CLASE
+                //LLAMAR A LA FUNCION DAR DE BAJA A UN CLIENTE EN VIDEODAW
+                //MOSTRAR MENSAJE EN CASO DE QUE HAYA SALIDO TRUE
             }
 
             case "7" -> {
-                //DAR DE BAJA PELICULA
-                String titulo = MiUtils.leerTextoPantalla("Indique el titulo de la pelicula a dar de baja: ");
-                Pelicula pelicula = videoClub.buscarPelicula(titulo);
-                if (pelicula == null) {
-                    IO.println("No existe ninguna pelicula activa con ese titulo.");
-                } else if (videoClub.darBajaPelicula(pelicula)) {
-                    IO.println("La pelicula se ha dado de baja correctamente.");
-                } else {
-                    IO.println("No se puede dar de baja: esta alquilada.");
-                }
+                //DAR DE BAJA UNA PELICULA
+                //PEDIR LOS DATOS DE LA PELICULA Y COMPROBAR QUE EXISTE SI NO LO HACE LA PROPIA CLASE
+                //LLAMAR A LA FUNCION DAR DE BAJA A UNA PELICULA EN VIDEODAW
+                //MOSTRAR MENSAJE EN CASO DE QUE HAYA SALIDO TRUE
             }
 
-            case "8" -> IO.println("Gracias por usar nuestros servicios, el programa se cerrara a continuacion.");
+            case "8" -> {
+                IO.println("Gracias por usar nuestros servicios, el programa se cerrará a continuación.");
+            }
 
-            default -> IO.println("Por favor, introduzca una opcion valida.");
+            default -> {
+                IO.println("Porfavor, introduzca una opcion valida.");
+            }
+
         }
-    } while (!opcion.equals("8"));
+
+    }while (!opcion.equals("8")) ;
 }

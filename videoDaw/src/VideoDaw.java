@@ -41,25 +41,30 @@ public class VideoDaw {
     //REGISTRAR PELICULA
     public boolean registrarPelicula(Pelicula pelicula){
         boolean resultado = false;
+
         //Comprobación si es distinto de null para evitar excepción NullPointer, en caso contrario devuelve false
         if (pelicula != null) {
+            //Lo mismo que lo de arriba pero en menos líneas
             if (this.nPeliculasRegistradas >= this.peliculasRegistradas.length){
-                this.ampliarDimensionPelicula();
+                this.ampliarDimensionPelicula(); //Hacer metodo
             }
             this.peliculasRegistradas[this.nPeliculasRegistradas] = pelicula;
             this.nPeliculasRegistradas++;
             resultado = true;
         }
+
         return resultado;
     }
+
 
     //DAR DE BAJA PELICULA
     public boolean darBajaPelicula(Pelicula pelicula) {
         boolean resultado = false;
+        //comprobamos que el libro que nos dan no este vacío
         if (pelicula != null && pelicula.getFechaBaja() == null && !pelicula.getAlquilada()) {
-            for (int i = 0; i < this.nPeliculasRegistradas; i++) {
-                if (pelicula == this.peliculasRegistradas[i]) {
-                    this.peliculasRegistradas[i].setFechaBaja(LocalDate.now());
+            for (int i = 0; i < peliculasRegistradas.length; i++) {
+                if (pelicula == peliculasRegistradas[i]) {
+                    pelicula.setFechaBaja(LocalDate.now());
                     resultado = true;
                 }
             }
@@ -67,14 +72,16 @@ public class VideoDaw {
         return resultado;
     }
 
-    //DAR DE BAJA CLIENTE
+    //DAR BAJA CLIENTE
     public boolean darBajaCliente(Cliente cliente){
         boolean resultado = false;
         if (cliente != null && cliente.getFechaBaja() == null) {
-            for (int i = 0; i < this.nClientesRegistrados; i++) {
-                if (this.clientesRegistrados[i] == cliente) {
-                    this.clientesRegistrados[i].setFechaBaja(LocalDate.now());
-                    resultado = true;
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i] == cliente) {
+                        cliente.setFechaBaja(LocalDate.now());
+                        resultado = true;
+                    }
                 }
             }
         }
@@ -82,29 +89,45 @@ public class VideoDaw {
     }
 
     //MOSTRAR PELICULAS REGISTRADAS
-    public String mostrarPeliculasRegistradas(){
+    public String infoPeliculasRegistradas(){
         String infoPeliculas = "";
-        //Se usa un for con el contador de películas registradas para no recorrer posiciones vacías (null)
+        //Recorrer el array.
+        //No vale un foreach porque parte del array esta vacio por lo tanto recorres lo que no hace falta.
+        //tambien porque si intentas acceder a una posicion vacia (null) dara NullPointerException.
+        //Se usa un for con iterador con la variable libros actuales y te quitas los problemas.
         for (int i = 0; i < this.nPeliculasRegistradas; i++) {
+            //Dentro de la variable string con el for sumas toda la informacion de libro que se irá sumando con la anterior informacion.
+            //Por eso se usa el += con la posicion de i en el array y el metodo de info libro y un salto de linea.
             infoPeliculas += this.peliculasRegistradas[i].toString() + "\n";
+            // Lo de arriba es lo mismo que lo siguiente:
+            // infoLibros = infoLibros + this.libros[i].infoLibro() + "\n";
         }
+
         return infoPeliculas;
     }
 
     //MOSTRAR CLIENTES REGISTRADOS
-    public String mostrarClientesRegistrados(){
+    public String infoClientesRegistrados(){
         String infoClientes = "";
+        //Recorrer el array.
+        //No vale un foreach porque parte del array esta vacio por lo tanto recorres lo que no hace falta.
+        //tambien porque si intentas acceder a una posicion vacia (null) dara NullPointerException.
+        //Se usa un for con iterador con la variable libros actuales y te quitas los problemas.
         for (int i = 0; i < this.nClientesRegistrados; i++) {
+            //Dentro de la variable string con el for sumas toda la informacion de libro que se irá sumando con la anterior informacion.
+            //Por eso se usa el += con la posicion de i en el array y el metodo de info libro y un salto de linea.
             infoClientes += this.clientesRegistrados[i].toString() + "\n";
+            // Lo de arriba es lo mismo que lo siguiente:
+            // infoLibros = infoLibros + this.libros[i].infoLibro() + "\n";
         }
+
         return infoClientes;
     }
 
     //ALQUILAR PELICULA
     public boolean alquilarPelicula(Pelicula pelicula, Cliente cliente){
         boolean resultado = false;
-        if (pelicula != null && cliente != null && !pelicula.getAlquilada()
-                && cliente.AlquilarPelicula(pelicula, cliente)) {
+        if (cliente.AlquilarPelicula(pelicula, cliente)) {
             pelicula.setFechaAlquiler(LocalDateTime.now());
             pelicula.setAlquilada(true);
             resultado = true;
@@ -113,26 +136,20 @@ public class VideoDaw {
     }
 
     //DEVOLVER PELICULA
-    public boolean devolverPelicula(Pelicula pelicula, Cliente cliente) {
+     public boolean devolverPelicula(Pelicula pelicula, Cliente cliente){
         boolean resultado = false;
-        if (pelicula != null && cliente != null && pelicula.getAlquilada()
-                && cliente.devolverPelicula(pelicula)) {
-            pelicula.setFechaAlquiler(null);
-            pelicula.setAlquilada(false);
-            resultado = true;
+        if (pelicula.getAlquilada() == true){
+            for (int i = 0; i < cliente.getPeliculasAlquiladas().length; i++) {
+                if (cliente.getPeliculasAlquiladas()[i] == pelicula) {
+                    resultado = true;
+                    pelicula.setFechaAlquiler(null);
+                    pelicula.setAlquilada(false);
+                }
+            }
         }
         return resultado;
-    }
+     }
 
-    //COMPROBAR SI SE HAN EXCEDIDO LAS 48 HORAS DE ALQUILER
-    public boolean haExcedidoTiempoAlquiler(Pelicula pelicula) {
-        boolean resultado = false;
-        if (pelicula != null && pelicula.getAlquilada() && pelicula.getFechaAlquiler() != null) {
-            LocalDateTime limite = pelicula.getFechaAlquiler().plusHours(48);
-            resultado = limite.isBefore(LocalDateTime.now());
-        }
-        return resultado;
-    }
 
     //REGISTRAR CLIENTE
     public boolean registrarCliente(Cliente cliente) {
@@ -148,22 +165,26 @@ public class VideoDaw {
         return resultado;
     }
 
+
     //AMPLIAR DIMENSION ARRAY PELICULAS
     private void ampliarDimensionPelicula(){
-        //Se va sumando de 100 en 100.
+        //Se va sumando de 100 en 100. Dimension del array actual (100), los llena y le suma la dimension inicial (100).
         Pelicula [] peliculasAux = new Pelicula[this.peliculasRegistradas.length + 100];
         for (int i = 0; i < this.peliculasRegistradas.length; i++){
             peliculasAux[i] = this.peliculasRegistradas[i];
         }
+        //Hacemos que Movimientos apunte a MovimientosAux para que se borre solo y lo sobreescriba y se queda apuntando solo a ese.
         this.peliculasRegistradas = peliculasAux;
     }
 
     //AMPLIAR DIMENSION ARRAY CLIENTES
     private void ampliarDimensionClientes(){
+        //Se va sumando de 100 en 100. Dimension del array actual (100), los llena y le suma la dimension inicial (100).
         Cliente [] clientesAux = new Cliente[this.clientesRegistrados.length + 100];
         for (int i = 0; i < this.clientesRegistrados.length; i++){
             clientesAux[i] = this.clientesRegistrados[i];
         }
+        //Hacemos que Movimientos apunte a MovimientosAux para que se borre solo y lo sobreescriba y se queda apuntando solo a ese.
         this.clientesRegistrados = clientesAux;
     }
 
@@ -178,7 +199,7 @@ public class VideoDaw {
         return null;
     }
 
-    //BUSCAR PELICULA EN PELICULAS REGISTRADAS POR TITULO
+    //BUSCAR PELICULA EN ARRAY DE PELICULAS REGISTRADAS
     public Pelicula buscarPelicula(String titulo) {
         for (int i = 0; i < this.nPeliculasRegistradas; i++) {
             Pelicula p = this.peliculasRegistradas[i];
@@ -189,16 +210,14 @@ public class VideoDaw {
         return null;
     }
 
-    public String mostrarInfoVideoClub() {
-        return this.toString();
-    }
+
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("CIF: ").append(this.CIF).append("\n");
         sb.append("Dirección: ").append(this.direccion).append("\n");
-        sb.append("Fecha Alta: ").append(this.fechaAlta == null ? "-" : this.fechaAlta.format(formatter)).append("\n");
+        sb.append("Fecha Alta: ").append(this.fechaAlta).append("\n");
         return sb.toString();
     }
 }
