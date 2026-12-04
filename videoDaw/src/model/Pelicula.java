@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Pelicula {
-    private int contador = 0;
+    private static int contador = 0;
     private final String codPelicula;
     private final String titulo;
     private final Tipo genero;
@@ -24,7 +24,7 @@ public class Pelicula {
         this.fechaBaja = null;
         this.fechaAlquiler = null;
         //this.codPelicula = this.contador++;
-        this.codPelicula = String.format("P-%04d", contador++);
+        this.codPelicula = String.format("P-%04d", ++contador);
         this.isAlquilada = false;
     }
 

@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 public class Cliente {
     private final String dni;
     private final String nombre;
-    private int contador = 0;
+    private  static int contador = 0;
     private final String numSocio;
     private String direccion;
     private final LocalDate fechaNacimiento;
@@ -21,7 +21,7 @@ public class Cliente {
         this.nombre = nombre;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
-        this.numSocio = String.format("S-%04d", contador++);
+        this.numSocio = String.format("S-%04d", ++contador);
         this.fechaBaja = null;
         this.nPeliculasAlquiladas = 0;
         this.peliculasAlquiladas = new Pelicula[100];
@@ -64,6 +64,8 @@ public class Cliente {
         }
         return historialPeliculas;
     }
+
+
     //ALQUILAR PELICULA
     public boolean AlquilarPelicula(Pelicula pelicula, Cliente cliente) {
         boolean resultado = false;
@@ -133,7 +135,7 @@ public class Cliente {
         sb.append("Numero de socio: ").append(this.numSocio).append("\n");
         sb.append("Dirección: ").append(this.direccion).append("\n");
         sb.append("Fecha Nacimiento: ").append(this.fechaNacimiento.format(this.dtf)).append("\n");
-        sb.append("Fecha Baja: ").append(this.fechaBaja.format(this.dtf)).append("\n");
+        //sb.append("Fecha Baja: ").append(this.fechaBaja.format(this.dtf)).append("\n");
         sb.append("Fecha Baja: ").append(this.fechaBaja == null ? "-" : this.fechaBaja.format(dtf)).append("\n");
         return sb.toString();
     }

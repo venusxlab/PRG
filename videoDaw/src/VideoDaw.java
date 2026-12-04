@@ -11,8 +11,8 @@ public class VideoDaw {
     private LocalDate fechaAlta;
     private Pelicula[] peliculasRegistradas;
     private Cliente[] clientesRegistrados;
-    private int nPeliculasRegistradas;
-    private int nClientesRegistrados;
+    private int nPeliculasRegistradas = 0;
+    private int nClientesRegistrados = 0;
 
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
@@ -22,8 +22,7 @@ public class VideoDaw {
         this.fechaAlta = LocalDate.now();
         this.peliculasRegistradas = new Pelicula[100];
         this.clientesRegistrados = new Cliente[100];
-        this.nClientesRegistrados = 0;
-        this.nPeliculasRegistradas = 0;
+        //Aqui iguale los contadores a 0 y eso está mal.
     }
 
     public String getCIF() {
